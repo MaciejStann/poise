@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 id = "poise"
-version = "0.3.0"
+version = "0.4.0"
 name = "Poise"
-tagline = "Any mesh on the mirror axis and the floor in one click"
+tagline = "Align any mesh to its mirror axis in one click"
 maintainer = "Maciej Stankiewicz"
 type = "add-on"
 website = "https://github.com/MaciejStann/poise"

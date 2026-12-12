@@ -200,8 +200,13 @@ print("== Panel draws")
 from unittest.mock import MagicMock
 class Ctx:
     scene = C.scene; mode = "OBJECT"; active_object = o3
-poise.POISE_PT_main.draw(type("P", (), {"layout": MagicMock()})(), Ctx())
-ok(True, "panel draw ran")
+for P in (poise.POISE_PT_main, poise.POISE_PT_hand, poise.POISE_PT_turn, poise.POISE_PT_options):
+    fake = type("P", (), {"layout": MagicMock()})()
+    for meth in ("draw_header", "draw_header_preset", "draw"):
+        if hasattr(P, meth):
+            getattr(P, meth)(fake, Ctx())
+ok("progress" in bpy.types.UILayout.bl_rna.functions, "layout.progress exists in this Blender")
+ok(True, "panels draw")
 
 print("== Large scan speed")
 big = scan("Big", (0.3, 1.1, 0.2), (0, 0, 0), subdiv=5, noise=0.002)

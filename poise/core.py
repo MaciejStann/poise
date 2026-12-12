@@ -324,8 +324,9 @@ def find_symmetry(points, **kw):
 
 
 def symmetry_map(points, voxel):
-    """Per point, how well its mirror across X = 0 lands on the shape: 0 on it, 1 within one cell,
-    2 within two, 3 off (cells of size 'voxel'). Vectorised: fine for millions of vertices."""
+    """Per point, how well its mirror across X = 0 lands on the shape: 0 on it (within a cell),
+    1 within two cells, 2 within three, 3 off (cells of size 'voxel'). Vectorised: fine for
+    millions of vertices."""
     def keys(cells):
         cells = cells.astype(np.int64) + (1 << 20)
         return (cells[:, 0] << 42) | (cells[:, 1] << 21) | cells[:, 2]
@@ -334,12 +335,12 @@ def symmetry_map(points, voxel):
     mirrored = cells.copy()
     mirrored[:, 0] = np.floor(-points[:, 0] / voxel).astype(np.int64)
     level = np.full(len(points), 3, np.int8)
-    for ring in (2, 1, 0):
+    for lv, ring in ((2, 3), (1, 2), (0, 1)):  # one cell of slack: scan noise is not asymmetry
         r = range(-ring, ring + 1)
         grown = np.unique(np.concatenate([occ + ((dx << 42) + (dy << 21) + dz)
                                           for dx in r for dy in r for dz in r])) if ring else occ
         hit = np.isin(keys(mirrored), grown, assume_unique=False)
-        level[hit] = ring
+        level[hit] = lv
     return level
 
 

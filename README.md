@@ -1,12 +1,27 @@
-# Poise
+<p align="center"><img src="docs/logo.png" width="320" alt="poise"></p>
+
+<p align="center"><b>Align any mesh to its mirror axis - in one click.</b><br>
+A free Blender add-on for scans, photogrammetry, imported models and kitbash parts.</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Blender-4.2%2B-2bd47a" alt="Blender 4.2+">
+<img src="https://img.shields.io/badge/license-GPL--3.0-2bd47a" alt="GPL-3.0">
+</p>
+
+![Poise](docs/featured.png)
+
+Meshes rarely arrive the way you want to work on them: tilted, off-centre, at the wrong scale,
+sometimes with a side missing. Poise finds the plane a model is symmetric about and puts it on
+**X = 0**, where Blender's and ZBrush's mirror tools work, stands the model on **Z = 0** and, if you
+tell it one known distance, brings it to **real size**. The result is baked into the mesh, so the
+object transform stays clean.
+
+It tells you how good the result is (a match percentage, alternative planes, a colour map of where
+the two sides differ), and every step can be undone at once, even after the file was saved.
+
+![Before, after and symmetry colours](docs/preview.png)
 
 *Formerly ScanAlign.*
-
-Blender add-on that puts any mesh - scans, photogrammetry, AI-generated meshes, imports from other
-apps, kitbash parts - where you want it for sculpting, retopo and mirroring: the mirror plane on **X = 0** (where Blender's and ZBrush's mirror work),
-standing on **Z = 0**, at **real size**.
-
-![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-orange) ![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 ## What it does
 
@@ -31,9 +46,11 @@ reopening the file. The mirror search runs with a progress bar; Esc cancels.
 By default the result is baked into the mesh and the object transform stays clean (location 0,
 rotation 0, scale 1). Several selected pieces of one scan move together.
 
+![Workflow](docs/workflow.png)
+
 ## Install
 
-Blender 4.2+: Download `poise-0.3.0.zip` from [Releases](https://github.com/MaciejStann/poise/releases), then *Edit > Preferences > Get Extensions > Install from Disk* and pick it.
+Blender 4.2+: Download `poise-0.4.0.zip` from [Releases](https://github.com/MaciejStann/poise/releases), then *Edit > Preferences > Get Extensions > Install from Disk* and pick it.
 The panel is in the 3D Viewport sidebar (N), tab **Poise**.
 
 ## How the mirror search works

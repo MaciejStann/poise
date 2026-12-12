@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-12-12
+
+- New panel layout: one big *Find Mirror* button, a result card (match %, a bar, how far off, candidates), Preview / Colours and Floor & Centre / Original Position right below. Hand-picking tools, turns and options are in their own collapsible sections (turns and options closed by default). Button labels no longer get cut off.
+- Symmetry Colours allow one cell of slack, so scan noise no longer shows as yellow on a symmetric model; real differences (a missing side) still show red.
+- README banner (docs/banner.png) and a GitHub social preview (docs/social.png).
+
 ## 0.3.0 - 2026-12-12
 
 - Renamed **Poise** (was ScanAlign): it lines up any mesh, not only scans. Extension id, operators and the sidebar tab changed; remove ScanAlign before installing.
